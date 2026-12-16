@@ -354,6 +354,7 @@
 .. _Nikolai Kapralov: https://github.com/ctrltz
 .. _Nikolas Chalas: https://github.com/Nichalas
 .. _Noah Markowitz: https://github.com/nmarkowitz
+.. _OhKazakh: https://github.com/OhKazakh
 .. _Okba Bekhelifi: https://github.com/okbalefthanded
 .. _Olaf Hauk: https://neuroscience.cam.ac.uk/member/olafhauk
 .. _Ole Jensen: https://www.psy.ox.ac.uk/people/ole-jensen
