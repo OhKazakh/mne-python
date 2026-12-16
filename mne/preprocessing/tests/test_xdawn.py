@@ -19,7 +19,7 @@ from mne import (
     read_events,
 )
 from mne.fixes import _safe_svd
-from mne.io import read_raw_fif
+from mne.io import RawArray, read_raw_fif
 
 pytest.importorskip("sklearn")
 
@@ -128,6 +128,15 @@ def test_xdawn_fit():
 
     xd = Xdawn(n_components=2, correct_overlap=True)
     pytest.raises(ValueError, xd.fit, epochs)
+
+    # Float error in tmax * sfreq must not drop the last sample (gh-14711)
+    data = np.random.default_rng(0).normal(size=(2, 5000))
+    raw = RawArray(data, create_info(2, 1000.0, "eeg"), verbose=False)
+    onsets = np.arange(500, 4500, 400)
+    events = np.c_[onsets, np.zeros_like(onsets), np.ones_like(onsets)]
+    epochs = Epochs(raw, events, tmin=-0.2, tmax=0.5, baseline=None, preload=True)
+    xd = Xdawn(n_components=1, correct_overlap=True).fit(epochs)
+    assert_allclose(xd.evokeds_["1"].times, epochs.times)
 
 
 def test_xdawn_apply_transform():
